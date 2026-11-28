@@ -205,26 +205,6 @@ export const PROJECTS = [
     ],
     extraLinks: [],
   },
-  {
-    id: 'rv-vitality',
-    name: 'R&V Vitality Prime',
-    category: 'systems',
-    categoryLabel: 'Web App PWA + Nutri IA',
-    shortDescription:
-      'Acompanhamento nutricional, biometria, hidratação e otimizador matemático de macros.',
-    fullDescription:
-      'Web App (PWA) de alta performance para acompanhamento nutricional e biometria. Calcula Taxa Metabólica Basal (Mifflin-St Jeor), percentual de gordura (Marinha dos EUA), meta dinâmica de hidratação, calendário de consistência e assistente Nutri IA com algoritmo matemático que calcula a gramatura exata dos alimentos para fechar os macros do dia.',
-    liveUrl: 'rv-saude/index.html',
-    displayUrl: 'torugo-dev/rv-saude',
-    quoteTopic: 'Aplicativo Web / PWA Fitness & Saúde no estilo do R&V Vitality',
-    stack: [
-      'Algoritmo Otimizador de Macros',
-      'Assistente Nutri IA',
-      'Biometria & Hidratação',
-      'Interface Multi-Perfil',
-    ],
-    extraLinks: [],
-  },
 ];
 
 export const SERVICE_PLANS = [
