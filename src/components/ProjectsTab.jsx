@@ -26,14 +26,12 @@ export default function ProjectsTab({ onSelectProject }) {
 
   return (
     <section aria-label="Vitrine de projetos" className="space-y-5">
-      {/* Compact top bar: Title + 1-line clickable filters */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* Compact top bar: Editorial Title + 1-line clickable filters */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight text-zinc-50">
-            Projetos no Ar
-          </h2>
-          <p className="text-xs text-zinc-400">
-            Clique para testar as lojas, cardápios e sistemas ao vivo.
+          <h2 className="heading-lux">Projetos em Produção</h2>
+          <p className="mt-0.5 text-xs text-titanium">
+            Explore lojas virtuais, cardápios e sistemas operando ao vivo.
           </p>
         </div>
 
@@ -51,10 +49,10 @@ export default function ProjectsTab({ onSelectProject }) {
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`cursor-pointer whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`cursor-pointer whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-300 ${
                   isActive
-                    ? 'bg-emerald-500/15 text-emerald-400 ring-1 ring-inset ring-emerald-500/30'
-                    : 'bg-[#111114] text-zinc-400 ring-1 ring-inset ring-white/10 hover:bg-[#18181B] hover:text-zinc-100'
+                    ? 'chip-active'
+                    : 'border border-white/10 bg-[#141418] text-bone hover:border-gold/40 hover:text-gold-soft'
                 }`}
               >
                 {label}
@@ -72,7 +70,7 @@ export default function ProjectsTab({ onSelectProject }) {
           return (
             <article
               key={project.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111114] transition-colors hover:border-white/20"
+              className="card-lux group flex flex-col overflow-hidden hover:bg-elevated"
             >
               {/* Clickable 16:9 preview opens the live project directly */}
               <a
@@ -80,30 +78,28 @@ export default function ProjectsTab({ onSelectProject }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Abrir ${project.name} ao vivo`}
-                className="block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
               >
                 <ProjectPreview project={project} />
               </a>
 
               {/* Card body */}
               <div className="flex flex-1 flex-col p-4">
-                <p className="text-[11px] font-medium text-zinc-500">
-                  {project.categoryLabel}
-                </p>
-                <h3 className="mt-0.5 text-sm font-semibold tracking-tight text-zinc-50">
+                <p className="label-lux">{project.categoryLabel}</p>
+                <h3 className="mt-1 text-[15px] font-semibold tracking-tight text-ivory">
                   {project.name}
                 </h3>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-400">
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-titanium">
                   {project.shortDescription}
                 </p>
 
-                {/* Card footer: clear primary action + discrete details button */}
+                {/* Card footer: brushed gold primary CTA + hairline secondary button */}
                 <div className="mt-4 flex items-center gap-2 pt-1">
                   <a
                     href={liveHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    className="btn-gold flex-1 px-3 py-2 text-xs"
                   >
                     <span>Abrir ao Vivo</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -111,9 +107,9 @@ export default function ProjectsTab({ onSelectProject }) {
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-transparent px-3 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-white/20 hover:bg-white/[0.04] hover:text-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+                    className="btn-ghost px-3 py-2 text-xs font-medium"
                   >
-                    <Info className="h-3.5 w-3.5 text-zinc-400" />
+                    <Info className="h-3.5 w-3.5 text-titanium transition-colors group-hover:text-bone" />
                     <span>Detalhes</span>
                   </button>
                 </div>

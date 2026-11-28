@@ -20,14 +20,20 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#FAFAFA] lg:flex lg:h-screen lg:overflow-hidden">
+    <div className="min-h-screen bg-obsidian text-ivory lg:flex lg:h-screen lg:overflow-hidden">
       <Sidebar activeTab={activeTab} onChangeTab={handleChangeTab} />
 
       <main
         ref={mainRef}
-        className="workspace-scroll flex-1 bg-[#09090B] px-4 py-5 sm:px-6 lg:h-screen lg:overflow-y-auto lg:px-8 lg:py-7"
+        className="workspace-scroll relative flex-1 bg-obsidian px-4 py-5 sm:px-6 lg:h-screen lg:overflow-y-auto lg:px-8 lg:py-7"
       >
-        <div className="mx-auto max-w-6xl">
+        {/* Subtle ambient studio lighting at the top of the workspace */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-56 w-[480px] -translate-x-1/2 rounded-full bg-[#C8A96E]/[0.04] blur-3xl"
+        />
+
+        <div className="relative z-10 mx-auto max-w-6xl">
           {activeTab === 'projects' && (
             <ProjectsTab onSelectProject={setSelectedProject} />
           )}

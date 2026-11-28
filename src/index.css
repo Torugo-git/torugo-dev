@@ -5,9 +5,51 @@
 @layer base {
   html,
   body {
-    background-color: #09090b;
-    color: #fafafa;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #070709;
+    color: #f4f1ea;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(200, 169, 110, 0.28);
+    color: #f4f1ea;
+  }
+}
+
+@layer components {
+  /* Surfaces */
+  .surface-lux {
+    @apply bg-gradient-to-b from-[#141419] to-[#0E0E12];
+  }
+
+  .card-lux {
+    @apply surface-lux rounded-xl border border-white/[0.07] shadow-[0_1px_0_rgba(255,255,255,0.03)_inset,0_12px_32px_-16px_rgba(0,0,0,0.7)] transition-all duration-300 hover:border-gold/35;
+  }
+
+  /* Typography */
+  .heading-lux {
+    @apply font-serif text-[1.75rem] font-medium leading-tight tracking-[0.01em] text-ivory;
+  }
+
+  .label-lux {
+    @apply text-[11px] font-medium uppercase tracking-[0.16em] text-gold/90;
+  }
+
+  /* Primary CTA — brushed champagne gold */
+  .btn-gold {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-gold to-gold-soft font-semibold text-[#09090B] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.5)] transition-all duration-300 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian;
+  }
+
+  /* Secondary — hairline ghost */
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-[#141418] text-bone transition-all duration-300 hover:border-gold/40 hover:text-gold-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/40;
+  }
+
+  /* Active pill (filters) */
+  .chip-active {
+    @apply bg-gold/10 text-gold-light ring-1 ring-inset ring-gold/35;
   }
 }
 
@@ -22,10 +64,10 @@
 }
 
 .workspace-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(244, 241, 234, 0.1);
   border-radius: 9999px;
 }
 
 .workspace-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(200, 169, 110, 0.35);
 }

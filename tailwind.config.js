@@ -4,13 +4,23 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        canvas: '#09090B',
-        panel: '#111114',
-        surface: '#18181B',
+        // Obsidian & Champagne Gold design system
+        obsidian: '#070709',
+        surface: '#101014',
+        elevated: '#16161C',
+        ivory: '#F4F1EA',
+        bone: '#E5E1D8',
+        titanium: '#98958E',
+        gold: {
+          DEFAULT: '#C8A96E',
+          light: '#DEC289',
+          soft: '#DFC48C',
+        },
       },
     },
   },

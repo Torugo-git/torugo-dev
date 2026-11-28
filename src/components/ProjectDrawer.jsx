@@ -23,25 +23,23 @@ export default function ProjectDrawer({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-project-title"
       onClick={onClose}
     >
       <div
-        className="workspace-scroll flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-white/10 bg-[#111114] shadow-2xl"
+        className="workspace-scroll surface-lux flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-white/[0.07] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#111114]/95 px-5 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/[0.07] bg-[#101014]/95 px-5 py-4 backdrop-blur-sm">
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-zinc-500">
-              {project.categoryLabel}
-            </p>
+            <p className="label-lux">{project.categoryLabel}</p>
             <h3
               id="drawer-project-title"
-              className="truncate text-base font-semibold tracking-tight text-zinc-50"
+              className="mt-0.5 truncate font-serif text-xl font-medium tracking-wide text-ivory"
             >
               {project.name}
             </h3>
@@ -50,7 +48,7 @@ export default function ProjectDrawer({ project, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Fechar detalhes"
-            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-50"
+            className="btn-ghost h-8 w-8 shrink-0 p-0"
           >
             <X className="h-4 w-4" />
           </button>
@@ -64,27 +62,23 @@ export default function ProjectDrawer({ project, onClose }) {
         {/* Drawer content */}
         <div className="flex flex-1 flex-col gap-5 p-5">
           <div className="space-y-1.5">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-              Visão Geral
-            </h4>
-            <p className="text-sm leading-relaxed text-zinc-300">
+            <h4 className="label-lux">Visão Geral</h4>
+            <p className="text-sm leading-relaxed text-bone/90">
               {project.fullDescription}
             </p>
           </div>
 
-          {/* Technical highlights (plain structured list, no button affordance) */}
+          {/* Technical highlights */}
           {project.stack?.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                Recursos &amp; Tecnologias
-              </h4>
+              <h4 className="label-lux">Recursos &amp; Tecnologias</h4>
               <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                 {project.stack.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-2 text-xs text-zinc-300"
+                    className="flex items-center gap-2 text-xs text-bone/85"
                   >
-                    <span className="h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
+                    <span className="h-1 w-1 shrink-0 rounded-full bg-gold" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -95,7 +89,7 @@ export default function ProjectDrawer({ project, onClose }) {
           {/* Extra links (e.g., all 5 Lumina Óticas pages or Danícia mirror) */}
           {project.extraLinks?.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              <h4 className="label-lux">
                 Acessos do Projeto ({project.extraLinks.length})
               </h4>
               <div className="flex flex-col gap-1.5">
@@ -105,10 +99,10 @@ export default function ProjectDrawer({ project, onClose }) {
                     href={resolveProjectUrl(link.url)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex cursor-pointer items-center justify-between rounded-lg border border-white/10 bg-[#09090B] px-3.5 py-2.5 text-xs font-medium text-zinc-200 transition-colors hover:border-white/20 hover:bg-[#18181B] hover:text-zinc-50"
+                    className="flex cursor-pointer items-center justify-between rounded-lg border border-white/[0.07] bg-obsidian px-3.5 py-2.5 text-xs font-medium text-bone transition-all duration-300 hover:border-gold/40 hover:bg-elevated hover:text-gold-soft"
                   >
                     <span>{link.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-gold/80" />
                   </a>
                 ))}
               </div>
@@ -116,12 +110,12 @@ export default function ProjectDrawer({ project, onClose }) {
           )}
 
           {/* Actions pinned cleanly at bottom */}
-          <div className="mt-auto flex flex-col gap-2 border-t border-white/10 pt-4">
+          <div className="mt-auto flex flex-col gap-2 border-t border-white/[0.07] pt-4">
             <a
               href={liveHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
+              className="btn-gold px-4 py-2.5 text-xs"
             >
               <span>Abrir Projeto ao Vivo</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -130,10 +124,10 @@ export default function ProjectDrawer({ project, onClose }) {
               href={quoteHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/10 bg-transparent px-4 py-2.5 text-xs font-medium text-zinc-200 transition-colors hover:border-white/20 hover:bg-white/[0.04] hover:text-zinc-50"
+              className="btn-ghost px-4 py-2.5 text-xs font-medium"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-400" />
-              <span>Quero um projeto parecido (WhatsApp)</span>
+              <MessageCircle className="h-4 w-4 text-gold" />
+              <span>Solicitar Proposta Semelhante</span>
             </a>
           </div>
         </div>
