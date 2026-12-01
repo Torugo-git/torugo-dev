@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Supremo 3D — Detalhes do Mascote</title>
+  <meta name="robots" content="noindex, nofollow">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +47,12 @@
   <script src="pixel.js" defer></script>
 </head>
 <body class="antialiased flex flex-col min-h-screen">
+
+  <!-- AVISO DE LOJA DEMONSTRATIVA -->
+  <div role="note" class="bg-slate-900 text-white text-center text-xs sm:text-sm font-semibold py-2.5 px-4 leading-snug">
+    Loja demonstrativa do portfólio Torugo Dev. Nenhum produto está à venda e nenhum pedido ou pagamento é real.
+    <a href="https://torugo-git.github.io/torugo-dev/" class="underline text-verdeArena hover:text-white ml-1 whitespace-nowrap">Ver portfólio</a>
+  </div>
 
   <header class="w-full bg-fundoLoja/95 backdrop-blur-md border-b border-bordaLoja sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex justify-between items-center">
@@ -154,7 +161,7 @@
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-bordaLoja max-h-[90vh] overflow-y-auto space-y-5">
       <div class="flex items-center justify-between border-b border-bordaLoja pb-3">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-verdeArena">Checkout Seguro 256-bit</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-verdeArena">Checkout Simulado (Demonstração)</span>
           <h3 id="modalCheckoutTitle" class="text-lg font-heading font-black uppercase text-textoForte">Finalizar Pedido</h3>
         </div>
         <button onclick="fecharCheckoutDireto()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold">✕</button>
@@ -191,7 +198,7 @@
       </form>
 
       <div id="sucessoBoxProduto" class="hidden p-5 rounded-2xl bg-slate-900 text-white text-center space-y-4">
-        <span class="inline-block px-3 py-1 rounded-full bg-verdeArena/20 text-verdeArena text-[11px] font-bold">✓ Pedido Confirmado & PIX Gerado!</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-verdeArena/20 text-verdeArena text-[11px] font-bold">✓ Simulação concluída — nenhum pedido real foi criado</span>
 
         <div class="bg-white text-slate-900 rounded-2xl p-4 max-w-xs mx-auto space-y-2.5 shadow-lg">
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">QR Code PIX Instantâneo</p>
