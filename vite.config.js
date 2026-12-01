@@ -18,6 +18,9 @@ const STATIC_SUBPROJECTS = [
   'supremo3d',
 ];
 
+// Internal documentation inside demo folders must never be published
+const INTERNAL_FILE_PATTERN = /\.(md|sql|rules)$/i;
+
 function copySubprojectsPlugin() {
   return {
     name: 'copy-static-subprojects',
@@ -27,7 +30,11 @@ function copySubprojectsPlugin() {
         const src = path.resolve(__dirname, folder);
         const dest = path.join(distDir, folder);
         if (fs.existsSync(src)) {
-          fs.cpSync(src, dest, { recursive: true, force: true });
+          fs.cpSync(src, dest, {
+            recursive: true,
+            force: true,
+            filter: (source) => !INTERNAL_FILE_PATTERN.test(source),
+          });
         }
       }
     },
