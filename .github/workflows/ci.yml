@@ -1,0 +1,74 @@
+name: CI
+
+# Verificações mínimas. Não faz deploy (o deploy do Pages fica em deploy.yml, só na main).
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  segredos:
+    name: Segredos (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sintaxe:
+    name: Build e sintaxe JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Build do portfólio
+        run: |
+          npm ci
+          npm run build
+      - name: Documentação interna fora do build
+        run: |
+          if find dist -type f \( -iname '*.md' -o -iname '*.sql' -o -iname '*.rules' \) | grep .; then
+            echo "::error::arquivo interno publicado em dist/"
+            exit 1
+          fi
+      - name: Scripts inline dos HTML
+        run: |
+          node - $(git ls-files '*.html') <<'EOF'
+          const fs = require('fs'), os = require('os'), path = require('path');
+          const { spawnSync } = require('child_process');
+          const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'inline-js-'));
+          let blocos = 0, falhas = 0;
+          for (const file of process.argv.slice(2)) {
+            const html = fs.readFileSync(file, 'utf8');
+            const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+            let m, n = 0;
+            while ((m = re.exec(html))) {
+              n += 1;
+              const attrs = m[1], code = m[2];
+              if (/\bsrc\s*=/i.test(attrs) || !code.trim()) continue;
+              const type = ((attrs.match(/\btype\s*=\s*["']?([^"'\s>]+)/i) || [])[1] || '').toLowerCase();
+              if (type && type !== 'module' && !type.includes('javascript')) continue;
+              const alvo = path.join(tmp, `bloco${blocos++}${type === 'module' ? '.mjs' : '.cjs'}`);
+              fs.writeFileSync(alvo, code);
+              const r = spawnSync(process.execPath, ['--check', alvo], { encoding: 'utf8' });
+              if (r.status !== 0) {
+                falhas += 1;
+                const linha = html.slice(0, m.index).split('\n').length;
+                console.log(`::error file=${file},line=${linha}::${(r.stderr.split('\n').find((l) => /Error/.test(l)) || r.stderr).trim()}`);
+              }
+            }
+          }
+          console.log(`${blocos} blocos de script verificados, ${falhas} com erro de sintaxe.`);
+          process.exit(falhas ? 1 : 0);
+          EOF
